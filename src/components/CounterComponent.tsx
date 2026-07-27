@@ -1,28 +1,37 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { App } from '../hooks/anything';
+import ConnectButton from './Button';
 
 export default function CounterComponent() {
   const { viewNumber, setNumber, increment, data, isPending, isError, isSuccess } = App();
-  console.log('viewNumber:', viewNumber); 
-  console.log('typeof viewNumber:', typeof viewNumber.data); 
+
+  useEffect(() => {
+    console.log('viewNumber status:', viewNumber.status);
+    console.log('viewNumber data:', viewNumber.data);
+    console.log('viewNumber isPending:', viewNumber.isPending);
+    console.log('viewNumber isError:', viewNumber.isError);
+    console.log('viewNumber error:', viewNumber.error);
+  }, [viewNumber]); 
 
   return (
     <div className="flex flex-col gap-6 p-8 bg-white/10 backdrop-blur-xl dark:bg-black/40 border border-zinc-200 dark:border-white/10 rounded-3xl shadow-2xl max-w-md w-full transition-all duration-300 hover:shadow-indigo-500/10">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-600">
+        <h2 className="text-2xl font-bold bg-clip-text text-transparent bg-linear-to-r from-indigo-500 to-purple-600">
           Smart Contract
         </h2>
-        <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></div>
+
+        <ConnectButton />
+        {/* <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></div> */}
       </div>
       
       {/* View Number Section */}
       <div className="group relative w-full bg-white dark:bg-white/5 p-6 rounded-2xl shadow-sm border border-zinc-100 dark:border-zinc-800/50 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-        <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-1 uppercase tracking-wider text-xs">Current Number</p>
+        <div className="absolute inset-0 bg-linear-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400 mb-1 uppercase tracking-wider">Current Number</p>
         <div className="text-5xl font-mono font-black text-zinc-800 dark:text-zinc-100 mb-4">
-          {/* {viewNumber.data.toString() || 'N/A'} */}
+          {viewNumber.data?.toString() || 'N/A'}
         </div>
         <button 
           onClick={() => viewNumber?.refetch?.()}
@@ -34,20 +43,23 @@ export default function CounterComponent() {
       </div>
 
       {/* Actions Section */}
+
+      {/* input field */}
+      <div>
+        <input type="number" placeholder="Enter number" />
+      </div>
       <div className="w-full flex gap-4">
         <button
-          // @ts-ignore
-          onClick={() => typeof setNumber === 'function' ? setNumber() : console.log('Set Number clicked')}
+          onClick={() => setNumber(BigInt(document.querySelector('input')?.value || '0'))}
           disabled={isPending}
-          className="relative flex-1 py-3.5 px-4 bg-gradient-to-tr from-emerald-500 to-emerald-400 hover:from-emerald-600 hover:to-emerald-500 text-white rounded-2xl shadow-lg shadow-emerald-500/20 transition-all font-bold active:scale-95 disabled:opacity-50 disabled:active:scale-100 flex justify-center items-center"
+          className="relative flex-1 py-3.5 px-4 bg-linear-to-tr from-emerald-500 to-emerald-400 hover:from-emerald-600 hover:to-emerald-500 text-white rounded-2xl shadow-lg shadow-emerald-500/20 transition-all font-bold active:scale-95 disabled:opacity-50 disabled:active:scale-100 flex justify-center items-center"
         >
           Set Number
         </button>
         <button
-          // @ts-ignore
-          onClick={() => typeof increment === 'function' ? increment() : console.log('Increment clicked')}
+          onClick={() => increment()}
           disabled={isPending}
-          className="relative flex-1 py-3.5 px-4 bg-gradient-to-tr from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-2xl shadow-lg shadow-indigo-500/20 transition-all font-bold active:scale-95 disabled:opacity-50 disabled:active:scale-100 flex justify-center items-center"
+          className="relative flex-1 py-3.5 px-4 bg-linear-to-tr from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-2xl shadow-lg shadow-indigo-500/20 transition-all font-bold active:scale-95 disabled:opacity-50 disabled:active:scale-100 flex justify-center items-center"
         >
           Increment
         </button>
